@@ -1,26 +1,43 @@
-import React, { useState } from 'react';
+import React from "react";
+import { useDispatch } from "react-redux";
+import { setPdf } from "../store/annotationSlice";
 
-const PdfUploader = ({ onUpload }) => {
-  const [file, setFile] = useState(null);
+export default function PdfUploader() {
+  const dispatch = useDispatch();
 
   const handleFileChange = (e) => {
-    setFile(e.target.files[0]);
-  };
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      const fileUrl = URL.createObjectURL(file);
 
-  const handleUpload = () => {
-    if (file) {
-      onUpload(file);
-    } else {
-      alert("Please select a PDF file first!");
+      console.log("File selected:", file);      
+      console.log(" Blob URL:", fileUrl);       
+
+      dispatch(setPdf(fileUrl));
+      console.log(" Dispatched setPdf");         
     }
   };
 
   return (
     <div>
       <input type="file" accept="application/pdf" onChange={handleFileChange} />
-      <button onClick={handleUpload}>Upload PDF</button>
     </div>
   );
-};
+}
 
-export default PdfUploader;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
