@@ -52,7 +52,6 @@ pdf-field-mapping-assignment/
 ### 1. Clone Repository
 ```bash
 git clone https://github.com/niharikasharma87266/pdf-field-mapping-assignment.git
-cd pdf-field-mapping-assignment
 
 
 ## setup backend
